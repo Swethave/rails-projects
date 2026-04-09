@@ -1,0 +1,30 @@
+<h1>Kanban Board</h1>
+
+<div style="display:flex; gap:20px;">
+  <% @columns.each do |column| %>
+
+    <div style="border:1px solid black; padding:10px; width:300px;">
+      
+      <h2><%= column.name %></h2>
+
+      <%= link_to "Add Task", new_column_task_path(column) %>
+
+      <% column.tasks.each do |task| %>
+        <div style="border:1px solid gray; margin:5px; padding:5px;">
+          
+          <strong><%= task.title %></strong>
+          <p><%= task.description %></p>
+
+          <%= link_to "Edit", edit_column_task_path(column, task) %> |
+          <%= link_to "Delete", column_task_path(column, task), method: :delete %>
+
+        </div>
+      <% end %>
+
+    </div>
+
+  <% end %>
+</div>
+
+<br>
+<%= link_to "Add Column", new_column_path %>

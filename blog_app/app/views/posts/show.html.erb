@@ -1,0 +1,15 @@
+<h1><%= @post.title %></h1>
+<p><%= @post.content %></p>
+
+<h3>Comments:</h3>
+
+<% @post.comments.each do |c| %>
+  <p><%= c.user.email %>: <%= c.content %></p>
+<% end %>
+
+<h4>Add Comment:</h4>
+
+<%= form_with(model: [@post, Comment.new]) do |f| %>
+  <%= f.text_area :content %>
+  <%= f.submit %>
+<% end %>

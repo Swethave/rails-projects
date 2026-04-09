@@ -1,0 +1,16 @@
+<h2>Task Details</h2>
+
+<p>
+  <strong>Title:</strong>
+  <%= @task.title %>
+</p>
+
+<p>
+  <strong>Description:</strong>
+  <%= @task.description %>
+</p>
+
+<br>
+
+<%= link_to "Edit", edit_column_task_path(@column, @task) %> |
+<%= link_to "Back", root_path %>

@@ -1,0 +1,25 @@
+<%= form_with(model: @post) do |form| %>
+
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :content %>
+    <%= form.rich_text_area :content %>
+  </div>
+
+  <div>
+    <%= form.label :tags %>
+    <%= form.collection_select :tag_ids, Tag.all, :id, :name, {}, multiple: true %>
+  </div>
+
+  <div>
+    <%= form.label :categories %>
+    <%= form.collection_select :category_ids, Category.all, :id, :name, {}, multiple: true %>
+  </div>
+
+  <%= form.submit %>
+
+<% end %>

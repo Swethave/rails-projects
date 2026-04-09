@@ -1,0 +1,25 @@
+<h1>Library</h1>
+
+<% @books.each do |book| %>
+
+  <div style="border:1px solid black; padding:10px; margin:10px;">
+    
+    <h3><%= book.title %></h3>
+    <p><%= book.author %></p>
+
+    <%= link_to "Borrow Book", new_book_borrow_path(book) %>
+
+    <h4>Borrowed By:</h4>
+
+    <% book.borrows.each do |b| %>
+      <p>
+        <%= b.member.name %> 
+        (Return: <%= b.return_date %>)
+      </p>
+    <% end %>
+
+  </div>
+
+<% end %>
+
+<%= link_to "Add Book", new_book_path %>

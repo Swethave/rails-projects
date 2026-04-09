@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  book: one
+  member: one
+  issued_on: 2026-04-09
+  return_date: 2026-04-09
+
+two:
+  book: two
+  member: two
+  issued_on: 2026-04-09
+  return_date: 2026-04-09
